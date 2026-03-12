@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bolt.new</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent-purple: #5E6AD2;
+    --bg-primary: #0A0A0A;
+    --bg-surface: #141414;
+    --text-primary: #F2F2F2;
+    --text-secondary: #9B9B9B;
+    --text-tertiary: #6B6B6B;
+    --border-default: #333333;
+    --border-subtle: #222222;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  .page-wrapper { max-width: 1440px; margin: 0 auto; overflow: hidden; }
+
+  /* ===== HEADER ===== */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; background: rgba(10, 10, 10, 0.88);
+    position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
+  }
+  .header-left { display: flex; align-items: center; gap: 32px; }
+  .logo { display: flex; align-items: flex-end; gap: 1px; cursor: pointer; }
+  .logo-bolt { font-size: 24px; font-weight: 800; font-style: italic; color: var(--text-primary); }
+  .logo-new { font-size: 15px; font-weight: 500; font-style: italic; color: var(--text-primary); }
+  .nav { display: flex; gap: 28px; }
+  .nav a { font-size: 14px; color: var(--text-secondary); transition: color 0.2s; }
+  .nav a:hover { color: var(--text-primary); }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .login-text { font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: color 0.2s; }
+  .login-text:hover { color: var(--text-primary); }
+  .signup-btn {
+    font-size: 14px; font-weight: 500; color: #FFFFFF;
+    background: var(--accent-purple); border-radius: 6px;
+    padding: 8px 16px; cursor: pointer; border: none; transition: opacity 0.2s;
+  }
+  .signup-btn:hover { opacity: 0.9; }
+
+  /* ===== HERO ===== */
+  .hero {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 100px 64px 80px; gap: 40px;
+  }
+  .headline-block { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 800px; }
+  .hero-line1 { font-size: 64px; font-weight: 700; letter-spacing: -2px; line-height: 0.85; text-align: center; color: var(--text-primary); }
+  .hero-line2 { font-size: 64px; font-weight: 700; letter-spacing: -2px; line-height: 0.85; text-align: center; color: #4A9EF5; }
+  .hero-subtitle { font-size: 20px; line-height: 1.5; color: var(--text-secondary); text-align: center; max-width: 700px; margin-top: 8px; }
+
+  /* Prompt Card */
+  .prompt-card { width: 680px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
+  .token-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border-subtle); }
+  .token-text { font-size: 13px; color: var(--text-secondary); }
+  .upgrade-text { font-size: 13px; color: #4A9EF5; cursor: pointer; }
+  .text-area { padding: 16px 16px 48px; }
+  .placeholder-text { font-size: 16px; color: var(--text-tertiary); }
+  .bottom-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+  .left-tools { display: flex; align-items: center; gap: 12px; }
+  .plus-btn { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; color: var(--text-tertiary); cursor: pointer; font-size: 18px; }
+  .selector { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+  .selector:hover { background: rgba(255,255,255,0.05); }
+  .selector-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .selector-text { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+  .selector-chevron { font-size: 10px; color: var(--text-tertiary); }
+  .right-tools { display: flex; align-items: center; gap: 12px; }
+  .plan-btn { display: flex; align-items: center; gap: 6px; padding: 6px 10px; cursor: pointer; color: var(--text-secondary); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+  .plan-btn:hover { color: var(--text-primary); }
+  .build-btn { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-size: 14px; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 2px 8px rgba(37,99,235,0.2); transition: opacity 0.2s; }
+  .build-btn:hover { opacity: 0.9; }
+
+  /* Start From Row */
+  .start-from { display: flex; align-items: center; gap: 12px; }
+  .start-label { font-size: 14px; color: var(--text-tertiary); }
+  .pill { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border-default); font-size: 14px; font-weight: 500; color: var(--text-primary); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .pill:hover { border-color: var(--text-tertiary); background: rgba(255,255,255,0.03); }
+  .pill svg { width: 16px; height: 16px; color: var(--text-secondary); }
+
+  /* ===== LOGOS ===== */
+  .logos-section { display: flex; flex-direction: column; align-items: center; padding: 48px 120px; gap: 24px; }
+  .logos-label { font-size: 13px; color: var(--text-tertiary); letter-spacing: 0.5px; }
+  .logos-row { display: flex; justify-content: center; align-items: center; gap: 56px; width: 100%; }
+  .logo-item { font-size: 16px; font-weight: 600; color: var(--text-tertiary); opacity: 0.6; }
+
+  .divider { width: 100%; height: 1px; background: var(--border-subtle); }
+
+  /* ===== FEATURES ===== */
+  .features-section { display: flex; flex-direction: column; align-items: center; padding: 100px 120px; gap: 64px; }
+  .feat-header { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 700px; }
+  .feat-label { font-size: 12px; font-weight: 600; color: var(--accent-purple); letter-spacing: 2px; }
+  .feat-title { font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.15; text-align: center; color: var(--text-primary); }
+  .feat-subtitle { font-size: 18px; line-height: 1.6; text-align: center; color: var(--text-secondary); max-width: 600px; }
+
+  /* Tab Component */
+  .feature-visual {
+    width: 1100px; height: 600px; background: #0A0A0A;
+    border-radius: 12px; border: 1px solid var(--border-subtle);
+    overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tab-container { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 1000px; height: 560px; }
+  .tab-bar {
+    position: relative; display: flex; width: 960px; height: 56px;
+    background: #28282C; border-radius: 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.27), 0 4px 16px rgba(0,0,0,0.2);
+    overflow: hidden; flex-shrink: 0;
+  }
+  .tab-indicator {
+    position: absolute; top: 6px; left: 6px;
+    width: 228px; height: 44px;
+    background: #FFFFFF; border-radius: 22px;
+    box-shadow: 0 2px 12px rgba(255,255,255,0.09), 0 1px 4px rgba(0,0,0,0.13);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
+  }
+  .tab-indicator[data-active="0"] { transform: translateX(0); }
+  .tab-indicator[data-active="1"] { transform: translateX(240px); }
+  .tab-indicator[data-active="2"] { transform: translateX(480px); }
+  .tab-indicator[data-active="3"] { transform: translateX(720px); }
+  .tab-btn {
+    flex: 1; position: relative; z-index: 2;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 14px;
+    font-weight: 500; color: #8A8A8E;
+    transition: color 0.35s ease;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .tab-btn.active { color: #111113; font-weight: 600; }
+  .tab-btn img { width: 20px; height: 20px; object-fit: contain; border-radius: 3px; }
+
+  /* Tab Content with Side Nav */
+  .tab-content-wrapper { position: relative; width: 100%; flex: 1; border-radius: 16px; overflow: hidden; }
+  .tab-content {
+    position: absolute; inset: 0; display: flex;
+    border-radius: 16px; opacity: 0;
+    transform: scale(0.96) translateY(12px);
+    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none; overflow: hidden;
+  }
+  .tab-content.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+
+  /* Side Nav */
+  .side-nav {
+    width: 180px; min-width: 180px; background: #111113;
+    padding: 20px 0; display: flex; flex-direction: column; gap: 4px;
+    border-radius: 16px 0 0 16px;
+  }
+  .side-nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px; cursor: pointer;
+    font-size: 13px; color: var(--text-tertiary);
+    transition: all 0.25s ease; border: none; background: none;
+    font-family: 'Inter', sans-serif; text-align: left; width: 100%;
+  }
+  .side-nav-item:hover { color: var(--text-secondary); }
+  .side-nav-item.active { background: #1E1E22; color: #FFFFFF; font-weight: 500; }
+  .side-nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Side Content */
+  .side-content-wrapper { flex: 1; position: relative; background: #0A0A0A; border-radius: 0 16px 16px 0; overflow: hidden; }
+  .side-content {
+    position: absolute; inset: 0; opacity: 0;
+    transition: opacity 0.35s ease, transform 0.4s ease;
+    transform: translateY(8px); pointer-events: none;
+  }
+  .side-content.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .side-content img { width: 100%; height: 100%; object-fit: cover; }
+  .side-content-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text-tertiary);
+  }
+
+  /* ===== FEATURE CARDS ===== */
+  .feature-cards { display: flex; flex-direction: column; padding: 0 120px 100px; gap: 20px; }
+  .cards-row { display: flex; gap: 20px; width: 100%; }
+  .feature-card { flex: 1; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 16px; height: 280px; transition: border-color 0.2s; }
+  .feature-card:hover { border-color: var(--border-default); }
+  .card-icon { color: var(--accent-purple); width: 24px; height: 24px; }
+  .card-title { font-size: 17px; font-weight: 500; line-height: 1.3; color: var(--text-primary); }
+  .card-desc { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+  /* ===== ROADMAP ===== */
+  .roadmap-section { display: flex; flex-direction: column; align-items: center; padding: 100px 120px; gap: 64px; }
+  .roadmap-visual { width: 1100px; height: 600px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .roadmap-glow { position: absolute; width: 600px; height: 300px; background: radial-gradient(ellipse, rgba(168,85,247,0.19) 0%, transparent 70%); pointer-events: none; }
+  .roadmap-placeholder { font-size: 16px; color: var(--text-tertiary); position: relative; z-index: 1; }
+
+  /* ===== SOCIAL PROOF ===== */
+  .social-section { display: flex; flex-direction: column; align-items: center; padding: 100px 120px; gap: 64px; }
+  .social-header { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .testimonials-row { display: flex; gap: 20px; width: 100%; }
+  .testimonial { flex: 1; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 24px; transition: border-color 0.2s; }
+  .testimonial:hover { border-color: var(--border-default); }
+  .t-quote { font-size: 16px; line-height: 1.6; color: var(--text-primary); }
+  .t-author { display: flex; flex-direction: column; gap: 4px; }
+  .t-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .t-role { font-size: 13px; color: var(--text-tertiary); }
+
+  /* ===== CTA ===== */
+  .cta-section { display: flex; flex-direction: column; align-items: center; padding: 120px; gap: 40px; position: relative; }
+  .cta-glow { position: absolute; width: 800px; height: 400px; background: radial-gradient(ellipse, rgba(94,106,210,0.09) 0%, transparent 70%); pointer-events: none; }
+  .cta-text { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; z-index: 1; }
+  .cta-sub { font-size: 18px; line-height: 1.6; color: var(--text-secondary); text-align: center; max-width: 550px; }
+  .cta-btns { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+  .cta-primary { padding: 14px 28px; border-radius: 8px; background: var(--accent-purple); color: #FFFFFF; font-size: 16px; font-weight: 500; border: none; cursor: pointer; transition: opacity 0.2s; }
+  .cta-primary:hover { opacity: 0.9; }
+  .cta-secondary { font-size: 16px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: color 0.2s; }
+  .cta-secondary:hover { color: var(--text-primary); }
+
+  /* ===== FOOTER ===== */
+  .footer { display: flex; justify-content: space-between; padding: 48px 120px; }
+  .footer-left { display: flex; flex-direction: column; gap: 16px; }
+  .footer-tagline { font-size: 13px; color: var(--text-tertiary); }
+  .footer-nav { display: flex; gap: 80px; }
+  .footer-col { display: flex; flex-direction: column; gap: 16px; }
+  .footer-col-head { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .footer-col a { font-size: 13px; color: var(--text-tertiary); transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text-secondary); }
+
+  @media (max-width: 1200px) {
+    .feature-visual, .roadmap-visual { width: 100%; }
+    .tab-container { width: 100%; }
+    .tab-bar { width: 90%; }
+  }
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    .headline-block { width: 100%; }
+    .hero-line1, .hero-line2 { font-size: 44px; }
+    .prompt-card { width: 100%; max-width: 680px; }
+    .cards-row { flex-direction: column; }
+    .testimonials-row { flex-direction: column; }
+    .logos-row { flex-wrap: wrap; gap: 32px; }
+    .footer { flex-direction: column; gap: 48px; }
+    .features-section, .roadmap-section, .social-section, .feature-cards { padding-left: 24px; padding-right: 24px; }
+    .side-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo"><span class="logo-bolt">bolt</span><span class="logo-new">.new</span></div>
+      <nav class="nav">
+        <a href="#">Features</a><a href="#">Method</a><a href="#">Customers</a>
+        <a href="#">Changelog</a><a href="#">Pricing</a><a href="#">Download</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <span class="login-text">Log in</span>
+      <button class="signup-btn">Sign up</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="headline-block">
+      <h1 class="hero-line1">Build with your team's</h1>
+      <h1 class="hero-line2">design system</h1>
+      <p class="hero-subtitle">Use your team's components and brand guidelines, or try an example below.</p>
+    </div>
+    <div class="prompt-card">
+      <div class="token-bar">
+        <span class="token-text">1210.0M monthly tokens remaining.</span>
+        <span class="upgrade-text">Switch to Teams 1500 for more usage</span>
+      </div>
+      <div class="text-area"><span class="placeholder-text">Let's build an admin</span></div>
+      <div class="bottom-toolbar">
+        <div class="left-tools">
+          <div class="plus-btn">+</div>
+          <div class="selector">
+            <div class="selector-dot" style="background:#4AE0D6;"></div>
+            <span class="selector-text">Sonnet 4.5</span><span class="selector-chevron">▾</span>
+          </div>
+          <div class="selector">
+            <div class="selector-dot" style="background:#33AA44;"></div>
+            <span class="selector-text">Design System</span><span class="selector-chevron">▾</span>
+          </div>
+        </div>
+        <div class="right-tools">
+          <div class="plan-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+            Plan
+          </div>
+          <button class="build-btn">
+            Build now
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="start-from">
+      <span class="start-label">or start from</span>
+      <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg> Figma</div>
+      <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</div>
+      <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> Team template</div>
+      <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> URL</div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="logos-section">
+    <span class="logos-label">Powering the world's best product teams</span>
+    <div class="logos-row">
+      <span class="logo-item">Vercel</span><span class="logo-item">Ramp</span><span class="logo-item">Retool</span><span class="logo-item">Alan</span>
+      <span class="logo-item">Loom</span><span class="logo-item">Runway</span><span class="logo-item">Watershed</span><span class="logo-item">Cash App</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="feat-header">
+      <span class="feat-label">SHOWCASE</span>
+      <h2 class="feat-title">One Design System</h2>
+      <p class="feat-subtitle">Create tasks in seconds, discuss issues in context, and breeze through your work in views tailored to you and your team.</p>
+    </div>
+
+    <div class="feature-visual">
+      <div class="tab-container">
+        <!-- Top Tab Bar: 4 company tabs -->
+        <div class="tab-bar">
+          <div class="tab-indicator" data-active="0"></div>
+          <button class="tab-btn active" onclick="switchMainTab(0)">
+            <img src="Porsche-Logo.png" alt="Porsche"> Porsche
+          </button>
+          <button class="tab-btn" onclick="switchMainTab(1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg> Figma
+          </button>
+          <button class="tab-btn" onclick="switchMainTab(2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 22h20L12 2z"/></svg> Adobe
+          </button>
+          <button class="tab-btn" onclick="switchMainTab(3)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-5"/></svg> Google
+          </button>
+        </div>
+
+        <!-- Tab Content Area with Side Nav -->
+        <div class="tab-content-wrapper">
+          <!-- Porsche Tab -->
+          <div class="tab-content active" id="main-tab-0">
+            <nav class="side-nav">
+              <button class="side-nav-item active" onclick="switchSideTab(0, 0)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                Components
+              </button>
+              <button class="side-nav-item" onclick="switchSideTab(0, 1)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Design Output
+              </button>
+            </nav>
+            <div class="side-content-wrapper">
+              <div class="side-content active" id="side-0-0">
+                <img src="porsche-design-system.png" alt="Porsche Design System Components">
+              </div>
+              <div class="side-content" id="side-0-1">
+                <img src="porsche-final.png" alt="Porsche Design Output">
+              </div>
+            </div>
+          </div>
+
+          <!-- Figma Tab -->
+          <div class="tab-content" id="main-tab-1">
+            <nav class="side-nav">
+              <button class="side-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                Components
+              </button>
+              <button class="side-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Design Output
+              </button>
+            </nav>
+            <div class="side-content-wrapper">
+              <div class="side-content active"><div class="side-content-placeholder">Figma Components</div></div>
+            </div>
+          </div>
+
+          <!-- Adobe Tab -->
+          <div class="tab-content" id="main-tab-2">
+            <nav class="side-nav">
+              <button class="side-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                Components
+              </button>
+              <button class="side-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Design Output
+              </button>
+            </nav>
+            <div class="side-content-wrapper">
+              <div class="side-content active"><div class="side-content-placeholder">Adobe Components</div></div>
+            </div>
+          </div>
+
+          <!-- Google Tab -->
+          <div class="tab-content" id="main-tab-3">
+            <nav class="side-nav">
+              <button class="side-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                Components
+              </button>
+              <button class="side-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Design Output
+              </button>
+            </nav>
+            <div class="side-content-wrapper">
+              <div class="side-content active"><div class="side-content-placeholder">Google Components</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="feature-cards">
+    <div class="cards-row">
+      <div class="feature-card">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <div class="card-title">List and board views</div>
+        <div class="card-desc">Choose your preferred view: list, board, or timeline. Group, filter, and sort issues to match your workflow.</div>
+      </div>
+      <div class="feature-card">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/></svg>
+        <div class="card-title">Built for your keyboard</div>
+        <div class="card-desc">Optimized for speed with extensive keyboard shortcuts. Create, navigate, and update issues without leaving the keyboard.</div>
+      </div>
+      <div class="feature-card">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+        <div class="card-title">Filters and custom views</div>
+        <div class="card-desc">Create custom views with powerful filters. Save views for quick access and share with your team.</div>
+      </div>
+    </div>
+    <div class="cards-row">
+      <div class="feature-card">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="m3 12h3"/><path d="m18 12h3"/><path d="m5.6 5.6 2.15 2.15"/><path d="m16.25 16.25 2.15 2.15"/><path d="m5.6 18.4 2.15-2.15"/><path d="m16.25 7.75 2.15-2.15"/></svg>
+        <div class="card-title">Cycles and projects</div>
+        <div class="card-desc">Plan sprints with Cycles and track larger initiatives with Projects. Stay on schedule with automated progress tracking.</div>
+      </div>
+      <div class="feature-card">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+        <div class="card-title">GitHub and GitLab syncs</div>
+        <div class="card-desc">Link pull requests to issues automatically. Keep issues in sync with development progress.</div>
+      </div>
+      <div class="feature-card">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        <div class="card-title">Command palette</div>
+        <div class="card-desc">Access any action or navigation with a single shortcut. The command menu puts everything at your fingertips.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ROADMAP -->
+  <section class="roadmap-section">
+    <div class="feat-header">
+      <span class="feat-label">ROADMAPS</span>
+      <h2 class="feat-title">Set direction with Roadmaps</h2>
+      <p class="feat-subtitle">Plan and prioritize work across teams. Define milestones, set deadlines, and track progress with multi-team roadmaps.</p>
+    </div>
+    <div class="roadmap-visual">
+      <div class="roadmap-glow"></div>
+      <span class="roadmap-placeholder">Screenshot placeholder</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-section">
+    <div class="social-header">
+      <span class="feat-label">LOVED BY TEAMS</span>
+      <h2 class="feat-title">What people are saying</h2>
+    </div>
+    <div class="testimonials-row">
+      <div class="testimonial">
+        <div class="t-quote">"Linear has fundamentally changed how we build software. The speed and thoughtfulness of the product is unmatched."</div>
+        <div class="t-author"><div class="t-name">Sarah Chen</div><div class="t-role">VP of Engineering, Vercel</div></div>
+      </div>
+      <div class="testimonial">
+        <div class="t-quote">"We tried every project management tool out there. Linear is the only one our engineers actually enjoy using every day."</div>
+        <div class="t-author"><div class="t-name">Marcus Rivera</div><div class="t-role">CTO, Ramp</div></div>
+      </div>
+      <div class="testimonial">
+        <div class="t-quote">"The keyboard shortcuts and speed make Linear feel like a native app. It's the tool our team never knew they needed."</div>
+        <div class="t-author"><div class="t-name">Emily Zhao</div><div class="t-role">Head of Product, Loom</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="cta-text"><p class="cta-sub">Join thousands of high-performance teams that use Linear to build their products.</p></div>
+    <div class="cta-btns">
+      <button class="cta-primary">Get started for free</button>
+      <span class="cta-secondary">Talk to sales →</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <div class="logo"><span class="logo-bolt">bolt</span><span class="logo-new">.new</span></div>
+      <span class="footer-tagline">© 2026 bolt.new Inc.</span>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-col"><span class="footer-col-head">Product</span><a href="#">Features</a><a href="#">Integrations</a><a href="#">Pricing</a><a href="#">Changelog</a><a href="#">Download</a></div>
+      <div class="footer-col"><span class="footer-col-head">Company</span><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Customers</a></div>
+      <div class="footer-col"><span class="footer-col-head">Resources</span><a href="#">Documentation</a><a href="#">API Reference</a><a href="#">Status</a><a href="#">Security</a></div>
+      <div class="footer-col"><span class="footer-col-head">Legal</span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">DPA</a></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function switchMainTab(index) {
+  // Update top tab bar indicator
+  document.querySelector('.tab-indicator').setAttribute('data-active', index);
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+  // Switch main tab content
+  document.querySelectorAll('.tab-content-wrapper > .tab-content').forEach((panel, i) => panel.classList.toggle('active', i === index));
+}
+
+function switchSideTab(mainIndex, sideIndex) {
+  const mainTab = document.getElementById('main-tab-' + mainIndex);
+  if (!mainTab) return;
+  // Update side nav active states
+  mainTab.querySelectorAll('.side-nav-item').forEach((item, i) => item.classList.toggle('active', i === sideIndex));
+  // Switch side content
+  const sideContents = mainTab.querySelectorAll('.side-content');
+  sideContents.forEach((content, i) => content.classList.toggle('active', i === sideIndex));
+}
+</script>
+</body>
+</html>
